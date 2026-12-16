@@ -84,6 +84,19 @@ a { color: inherit; }
 .segments-table td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .segments-table th.num { text-align: right; }
 .table-scroll { overflow-x: auto; border: 1px solid #23405C; border-radius: 14px; padding: 4px 8px; margin-bottom: 18px; }
+.chip { display:inline-flex; align-items:center; gap:4px; font-size:11px; font-weight:700; padding:3px 8px; border-radius:5px; white-space:nowrap; vertical-align:middle; }
+.chip.good { background: rgba(74,222,128,.14); color:#86EFAC; }
+.chip.info { background: rgba(56,189,248,.14); color:#7DD3FC; }
+.chip.grey { background:#1F3348; color:#94A3B8; }
+.tbl-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin: 0 0 8px 0; }
+.tbl-head .tbl-name { font-size:12px; color:#94A3B8; }
+.btn-exp { font-size:11px; font-weight:700; color:#CBD5E1; background:#121E2C; border:1px solid #23405C; border-radius:7px; padding:6px 12px; cursor:pointer; white-space:nowrap; }
+.btn-exp:hover { border-color:#38BDF8; color:#fff; }
+.stat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; }
+.stat { background:#121E2C; border:1px solid #1F3348; border-radius:12px; padding:14px 16px; }
+.stat-v { font-size:21px; font-weight:800; }
+.stat-l { font-size:11px; color:#94A3B8; text-transform:uppercase; letter-spacing:.5px; margin-top:3px; }
+.stat-s { font-size:11px; color:#CBD5E1; margin-top:7px; line-height:150%; }
 .footer { text-align: center; font-size: 11px; color: rgba(203,213,225,.55); margin-top: 60px; border-top: 1px solid #23405C; padding-top: 20px; line-height: 160%; }
 </style>
 </head>
@@ -95,10 +108,13 @@ a { color: inherit; }
     <h1>Clutch CRM Flow</h1>
     <div class="subtitle">Campaign Previews &amp; Player Journey</div>
     <div class="nav">
+      <a href="#december">December</a>
+      <a href="#november">November</a>
       <a href="#journey">Journey Map</a>
       <a href="#promos">Promo Status</a>
       <a href="#library">Template Library</a>
       <a href="#segments">Segments</a>
+      <a href="#tracking">Tracking</a>
       <a href="crm-review.html" style="border-color:#38BDF8;color:#fff;">📊 CRM Review</a>
     </div>
   </div>
@@ -112,20 +128,119 @@ a { color: inherit; }
   </a>
 
   <div class="featured">
-    <div class="eyebrow">📡 Live in the CRM · checked 27 Oct 2026</div>
+    <div class="eyebrow">&#128225; Live in the CRM &middot; checked 15 Dec 2026</div>
     <h2>What's running right now</h2>
-    <p>Every flow, delay, deposit check and segment below is taken from the RapidPace CRM as it is configured today. Send, open and click figures are each email's totals since its flow went live.</p>
+    <p>Every flow, segment and campaign figure on this page was read from the RapidPace CRM on 15 December 2026. Campaign results are shown per calendar month and labelled, so November and December are never mixed.</p>
     <div class="kpis">
-      <div class="kpi"><div class="kpi-val">9</div><div class="kpi-label">Active flows</div></div>
-      <div class="kpi"><div class="kpi-val">15</div><div class="kpi-label">Emails in flows</div></div>
-      <div class="kpi"><div class="kpi-val">9,614</div><div class="kpi-label">Emails sent</div></div>
-      <div class="kpi"><div class="kpi-val">27</div><div class="kpi-label">Segments</div></div>
+      <div class="kpi"><div class="kpi-val">13</div><div class="kpi-label">Active flows</div></div>
+      <div class="kpi"><div class="kpi-val">34</div><div class="kpi-label">Segments</div></div>
+      <div class="kpi"><div class="kpi-val">21</div><div class="kpi-label">Dec campaigns</div></div>
+      <div class="kpi"><div class="kpi-val">&euro;31,215</div><div class="kpi-label">Dec deposits attributed</div></div>
     </div>
+  </div>
+
+  <div class="page-section" id="december">
+    <h2 class="big-title">&#128197; December 2026 &mdash; campaign results</h2>
+    <div class="big-note">Every one-off campaign sent between 1 and 14 December 2026, straight from each campaign's analytics page in RapidPace. <strong>Delivered</strong> is what actually reached an inbox; recipients are higher because unmatched and duplicate addresses drop out at upload. Totals below are for the month to date. Open rate is the platform's own figure and, as on every email platform, it counts mailbox security scanners as well as people. The deposit table further down is the cleanest read of what a campaign actually produced.</div>
+
+    <div class="kpis" style="margin-bottom:22px">
+      <div class="kpi"><div class="kpi-val">2,964</div><div class="kpi-label">Delivered</div></div>
+      <div class="kpi"><div class="kpi-val">13.7%</div><div class="kpi-label">Open rate</div></div>
+      <div class="kpi"><div class="kpi-val">1.2%</div><div class="kpi-label">Click rate</div></div>
+      <div class="kpi"><div class="kpi-val">&euro;31,215</div><div class="kpi-label">Deposits attributed</div></div>
+    </div>
+
+    
+
+    <div class="table-scroll" style="margin-top:18px"><table class="segments-table">
+      <tr><th>Sent</th><th>Campaign</th><th class="num">Recipients</th><th class="num">Delivered</th><th class="num">Open rate</th><th class="num">Clicks</th><th class="num">Click rate</th></tr>
+      <tr><td>14 Dec</td><td>Weekly Lossback<div style="font-size:11px;color:#94A3B8;font-weight:400">Weekly lossback recipients</div></td><td class="num">51</td><td class="num">48</td><td class="num">37.5%</td><td class="num">1</td><td class="num">2.1%</td></tr><tr><td>12 Dec</td><td>DreamLeague Grand Final weekend<div style="font-size:11px;color:#94A3B8;font-weight:400">Esports, $10 risk-free bet</div></td><td class="num">173</td><td class="num">161</td><td class="num">9.3%</td><td class="num">1</td><td class="num">0.6%</td></tr><tr><td>11 Dec</td><td>Premier League Combo Boost<div style="font-size:11px;color:#94A3B8;font-weight:400">Sports, 25% combo boost</div></td><td class="num">272</td><td class="num">252</td><td class="num">10.7%</td><td class="num">2</td><td class="num">0.8%</td></tr><tr><td>11 Dec</td><td>DreamLeague Playoffs<div style="font-size:11px;color:#94A3B8;font-weight:400">Esports, $10 risk-free bet</div></td><td class="num">173</td><td class="num">161</td><td class="num">13.0%</td><td class="num" style="color:#86EFAC;font-weight:700">4</td><td class="num" style="color:#86EFAC;font-weight:700">2.5%</td></tr><tr><td>09 Dec</td><td>Season 4 starts today<div style="font-size:11px;color:#94A3B8;font-weight:400">ZED Racing, new racers</div></td><td class="num">157</td><td class="num">139</td><td class="num">19.4%</td><td class="num" style="color:#86EFAC;font-weight:700">5</td><td class="num" style="color:#86EFAC;font-weight:700">3.6%</td></tr><tr><td>09 Dec</td><td>NFL Week 14<div style="font-size:11px;color:#94A3B8;font-weight:400">Sports, $5 risk-free bet</div></td><td class="num">108</td><td class="num">103</td><td class="num">9.7%</td><td class="num">1</td><td class="num">1.0%</td></tr><tr><td>09 Dec</td><td>PGL Major Playoffs $5 Risk Free Bet<div style="font-size:11px;color:#94A3B8;font-weight:400">Esports</div></td><td class="num">242</td><td class="num">228</td><td class="num">9.2%</td><td class="num">2</td><td class="num">0.9%</td></tr><tr><td>09 Dec</td><td>DreamLeague Playoffs 25% Combo Boost<div style="font-size:11px;color:#94A3B8;font-weight:400">Esports</div></td><td class="num">133</td><td class="num">125</td><td class="num">8.8%</td><td class="num" style="color:#64748B">0</td><td class="num" style="color:#64748B">0.0%</td></tr><tr><td>08 Dec</td><td>Weekly Lossback<div style="font-size:11px;color:#94A3B8;font-weight:400">Weekly lossback recipients</div></td><td class="num">45</td><td class="num">42</td><td class="num">38.1%</td><td class="num" style="color:#64748B">0</td><td class="num" style="color:#64748B">0.0%</td></tr><tr><td>07 Dec</td><td>Champions League 25% Combo Boost<div style="font-size:11px;color:#94A3B8;font-weight:400">Sports</div></td><td class="num">273</td><td class="num">253</td><td class="num">11.9%</td><td class="num">2</td><td class="num">0.8%</td></tr><tr><td>05 Dec</td><td>Chelsea v Liverpool<div style="font-size:11px;color:#94A3B8;font-weight:400">Sports, $5 risk-free bet</div></td><td class="num">309</td><td class="num">288</td><td class="num">13.5%</td><td class="num" style="color:#86EFAC;font-weight:700">7</td><td class="num" style="color:#86EFAC;font-weight:700">2.4%</td></tr><tr><td>05 Dec</td><td>UFC Fight Night Riyadh $5 Risk Free Bet<div style="font-size:11px;color:#94A3B8;font-weight:400">Sports</div></td><td class="num">85</td><td class="num">77</td><td class="num">28.6%</td><td class="num" style="color:#64748B">0</td><td class="num" style="color:#64748B">0.0%</td></tr><tr><td>05 Dec</td><td>DreamLeague $10, dormant<div style="font-size:11px;color:#94A3B8;font-weight:400">Esports, reactivation</div></td><td class="num">102</td><td class="num">85</td><td class="num">4.7%</td><td class="num" style="color:#64748B">0</td><td class="num" style="color:#64748B">0.0%</td></tr><tr><td>04 Dec</td><td>NBA Cup $5 Risk Free Bet<div style="font-size:11px;color:#94A3B8;font-weight:400">Sports</div></td><td class="num">87</td><td class="num">86</td><td class="num">17.4%</td><td class="num" style="color:#86EFAC;font-weight:700">3</td><td class="num" style="color:#86EFAC;font-weight:700">3.5%</td></tr><tr><td>04 Dec</td><td>DreamLeague $10, active<div style="font-size:11px;color:#94A3B8;font-weight:400">Esports</div></td><td class="num">70</td><td class="num">66</td><td class="num">13.6%</td><td class="num" style="color:#64748B">0</td><td class="num" style="color:#64748B">0.0%</td></tr><tr><td>03 Dec</td><td>PGL Major Stage 3 25% Combo Boost<div style="font-size:11px;color:#94A3B8;font-weight:400">Esports</div></td><td class="num">189</td><td class="num">170</td><td class="num">11.8%</td><td class="num" style="color:#64748B">0</td><td class="num" style="color:#64748B">0.0%</td></tr><tr><td>02 Dec</td><td>Final Week of Season 3<div style="font-size:11px;color:#94A3B8;font-weight:400">ZED Racing</div></td><td class="num">155</td><td class="num">137</td><td class="num">19.7%</td><td class="num" style="color:#86EFAC;font-weight:700">3</td><td class="num" style="color:#86EFAC;font-weight:700">2.2%</td></tr><tr><td>02 Dec</td><td>NFL Week 13<div style="font-size:11px;color:#94A3B8;font-weight:400">Sports, $5 risk-free bet</div></td><td class="num">92</td><td class="num">88</td><td class="num">12.5%</td><td class="num" style="color:#64748B">0</td><td class="num" style="color:#64748B">0.0%</td></tr><tr><td>02 Dec</td><td>Newcastle v Man Utd 25% Combo Boost<div style="font-size:11px;color:#94A3B8;font-weight:400">Sports</div></td><td class="num">257</td><td class="num">236</td><td class="num">14.4%</td><td class="num">2</td><td class="num">0.8%</td></tr><tr><td>02 Dec</td><td>PGL Major RFB (we&rsquo;ve missed you)<div style="font-size:11px;color:#94A3B8;font-weight:400">Esports, reactivation</div></td><td class="num">139</td><td class="num">120</td><td class="num">14.2%</td><td class="num" style="color:#86EFAC;font-weight:700">3</td><td class="num" style="color:#86EFAC;font-weight:700">2.5%</td></tr><tr><td>01 Dec</td><td>PGL Major Risk Free Bet<div style="font-size:11px;color:#94A3B8;font-weight:400">Esports</div></td><td class="num">104</td><td class="num">99</td><td class="num">12.1%</td><td class="num">1</td><td class="num">1.0%</td></tr><tr style="border-top:2px solid #23405C"><td style="color:#38BDF8">December total</td><td>21 campaigns</td><td class="num">3216</td><td class="num">2964</td><td class="num">13.7%</td><td class="num">37</td><td class="num">1.2%</td></tr>
+    </table></div>
+
+    <div class="section-title">Delivery and service, account-wide</div>
+    <div class="big-note" style="margin-bottom:12px">All email the CRM sent in the period &mdash; campaigns and flows together &mdash; from the CRM's own Overview dashboard. Benchmarks are the platform's stated iGaming ranges.</div>
+    <div class="stat-grid" style="margin-bottom:18px">
+      <div class="stat"><div class="stat-v">6,833</div><div class="stat-l">Emails delivered</div><div class="stat-s">99.6% of emails sent <span class="chip good">Excellent</span></div></div>
+      <div class="stat"><div class="stat-v">31%</div><div class="stat-l">Email open rate</div><div class="stat-s">2,102 opens <span class="chip good">Above average</span></div></div>
+      <div class="stat"><div class="stat-v">1,557</div><div class="stat-l">Sent by flows</div><div class="stat-s">automatically <span class="chip info">13 flows sending</span></div></div>
+      <div class="stat"><div class="stat-v">0.0%</div><div class="stat-l">Spam reports</div><div class="stat-s">of delivered emails <span class="chip good">Healthy</span></div></div>
+      <div class="stat"><div class="stat-v">205</div><div class="stat-l">Live chat enquiries</div><div class="stat-s">951 messages in, 846 replies out</div></div>
+      <div class="stat"><div class="stat-v">1m 04s</div><div class="stat-l">First chat response</div><div class="stat-s">average wait for a reply</div></div>
+    </div>
+    <div class="big-note" style="margin-bottom:26px">The iGaming open-rate benchmark is 20&ndash;25%; account-wide open rate sits above it because flow email, which goes to people who have just signed up or just deposited, opens far better than a broadcast campaign. Push is configured but sent nothing in the period.</div>
+
+    <div class="section-title">Deposits after a message &mdash; the figure that matters</div>
+    <div class="paused" style="border-left:3px solid #4ADE80">
+      <strong>CRM email was followed by &euro;31,215 of deposits in the first half of December.</strong> 206 players who received a message deposited within three days of it, across 445 deposits. That is a <strong>5.0% depositor rate</strong> on 4,099 delivered messages &mdash; double November's 2.5%, on fewer emails.<br><br>
+      This is also why the click column above understates the work. <strong>NFL Week 14 recorded one click and 26 depositors</strong>; PGL Major Stage 3 recorded none and brought 14. Players read the offer, then open the app directly rather than following the link. Until UTM tagging is on every template, clicks measure link-following, not interest &mdash; deposits measure the result.
+    </div>
+    <div class="table-scroll" style="margin-top:14px"><table class="segments-table">
+      <tr><th>Message</th><th>Type</th><th class="num">Delivered</th><th class="num">Depositors</th><th class="num">Deposits</th><th class="num">Deposit total</th></tr>
+      <tr><td>Chelsea v Liverpool</td><td>Campaign</td><td class="num">288</td><td class="num" style="color:#86EFAC;font-weight:700">27</td><td class="num">50</td><td class="num" style="color:#86EFAC;font-weight:700">&euro;3,483</td></tr><tr><td>NFL Week 14</td><td>Campaign</td><td class="num">103</td><td class="num" style="color:#86EFAC;font-weight:700">26</td><td class="num">36</td><td class="num" style="color:#86EFAC;font-weight:700">&euro;3,515</td></tr><tr><td>Premier League Combo Boost</td><td>Campaign</td><td class="num">252</td><td class="num" style="color:#86EFAC;font-weight:700">15</td><td class="num">31</td><td class="num" style="color:#86EFAC;font-weight:700">&euro;3,796</td></tr><tr><td>Season 4 starts today (ZED)</td><td>Campaign</td><td class="num">139</td><td class="num" style="color:#86EFAC;font-weight:700">14</td><td class="num">33</td><td class="num" style="color:#86EFAC;font-weight:700">&euro;2,935</td></tr><tr><td>PGL Major Stage 3 25% Combo Boost</td><td>Campaign</td><td class="num">170</td><td class="num" style="color:#86EFAC;font-weight:700">14</td><td class="num">21</td><td class="num" style="color:#86EFAC;font-weight:700">&euro;1,285</td></tr><tr><td>DreamLeague Grand Final weekend</td><td>Campaign</td><td class="num">161</td><td class="num" style="color:#86EFAC;font-weight:700">13</td><td class="num">29</td><td class="num" style="color:#86EFAC;font-weight:700">&euro;1,370</td></tr><tr><td>Newcastle v Man Utd 25% Combo Boost</td><td>Campaign</td><td class="num">236</td><td class="num" style="color:#86EFAC;font-weight:700">12</td><td class="num">25</td><td class="num" style="color:#86EFAC;font-weight:700">&euro;1,360</td></tr><tr><td>Champions League 25% Combo Boost</td><td>Campaign</td><td class="num">253</td><td class="num" style="color:#86EFAC;font-weight:700">9</td><td class="num">26</td><td class="num" style="color:#86EFAC;font-weight:700">&euro;3,241</td></tr><tr><td>PGL Major Playoffs $5 Risk Free Bet</td><td>Campaign</td><td class="num">228</td><td class="num" style="color:#86EFAC;font-weight:700">9</td><td class="num">19</td><td class="num" style="color:#86EFAC;font-weight:700">&euro;3,942</td></tr><tr><td>Welcome &ndash; 3 day reminder</td><td>Flow</td><td class="num">160</td><td class="num" style="color:#86EFAC;font-weight:700">8</td><td class="num">20</td><td class="num" style="color:#86EFAC;font-weight:700">&euro;574</td></tr><tr><td>Final Week of Season 3 (ZED)</td><td>Campaign</td><td class="num">137</td><td class="num" style="color:#86EFAC;font-weight:700">8</td><td class="num">16</td><td class="num" style="color:#86EFAC;font-weight:700">&euro;1,148</td></tr><tr><td>DreamLeague Playoffs</td><td>Campaign</td><td class="num">161</td><td class="num" style="color:#86EFAC;font-weight:700">8</td><td class="num">11</td><td class="num" style="color:#86EFAC;font-weight:700">&euro;651</td></tr><tr><td>Welcome &ndash; 1 hour reminder</td><td>Flow</td><td class="num">181</td><td class="num" style="color:#86EFAC;font-weight:700">7</td><td class="num">13</td><td class="num" style="color:#86EFAC;font-weight:700">&euro;257</td></tr><tr><td>Welcome &ndash; 1 day reminder</td><td>Flow</td><td class="num">169</td><td class="num" style="color:#86EFAC;font-weight:700">7</td><td class="num">10</td><td class="num" style="color:#86EFAC;font-weight:700">&euro;619</td></tr><tr><td>Welcome &ndash; 7 day final reminder</td><td>Flow</td><td class="num">144</td><td class="num" style="color:#86EFAC;font-weight:700">6</td><td class="num">29</td><td class="num" style="color:#86EFAC;font-weight:700">&euro;664</td></tr><tr><td>Post 3rd Deposit</td><td>Flow</td><td class="num">18</td><td class="num" style="color:#86EFAC;font-weight:700">5</td><td class="num">11</td><td class="num" style="color:#86EFAC;font-weight:700">&euro;549</td></tr><tr><td>DreamLeague Playoffs 25% Combo Boost</td><td>Campaign</td><td class="num">125</td><td class="num" style="color:#86EFAC;font-weight:700">5</td><td class="num">6</td><td class="num" style="color:#86EFAC;font-weight:700">&euro;223</td></tr><tr><td>Post 4th Deposit</td><td>Flow</td><td class="num">12</td><td class="num" style="color:#86EFAC;font-weight:700">2</td><td class="num">20</td><td class="num" style="color:#86EFAC;font-weight:700">&euro;632</td></tr><tr><td>Churn Risk &ndash; Win Back</td><td>Flow</td><td class="num">73</td><td class="num" style="color:#86EFAC;font-weight:700">2</td><td class="num">10</td><td class="num" style="color:#86EFAC;font-weight:700">&euro;361</td></tr><tr><td>Declining Check-in</td><td>Flow</td><td class="num">129</td><td class="num" style="color:#86EFAC;font-weight:700">2</td><td class="num">4</td><td class="num" style="color:#86EFAC;font-weight:700">&euro;181</td></tr><tr style="border-top:2px solid #23405C"><td style="color:#38BDF8">All messages, 1&ndash;15 Dec</td><td>34 messages</td><td class="num">4,099</td><td class="num" style="color:#86EFAC;font-weight:700">206</td><td class="num">445</td><td class="num" style="color:#86EFAC;font-weight:700">&euro;31,215</td></tr>
+    </table></div>
+
+    <div class="section-title">What December shows</div>
+    <div class="paused">
+      <strong>21 campaigns shipped in 14 days, with clean deliverability.</strong> 2,964 emails delivered, <strong>2 bounces and 0 spam complaints</strong> across the month. Nothing was throttled, nothing landed in a spam folder at scale, and the sending domain is in good standing &mdash; that is the foundation everything else sits on.<br><br>
+      <strong>ZED Racing is the standout.</strong> Season 4 starts today took 3.6% clicks and Final Week of Season 3 took 2.2%, both well clear of the December average. ZED players respond to ZED content, which supports building more around that product rather than folding it into general sports sends.<br><br>
+      <strong>Named fixtures outperform competition-wide offers.</strong> Chelsea v Liverpool took 7 clicks, the most of any December campaign, against larger lists promoting whole competitions. Specific beats generic, and that is a cheap change to make.<br><br>
+      <strong>Reactivation sends are the weak spot.</strong> The two DreamLeague $10 offers to dormant and inactive audiences, and the broader combo-boost sends, returned little. These audiences need a different offer and a different subject line, not more of the same &mdash; which is exactly what the new deposit-recency segments and the win-back series are built to test.<br><br>
+      <strong>December is also the month the measurement changed.</strong> UTMs went onto the flow templates, five deposit-recency and VIP segments were built, and the first holdout group was set up. From January the question stops being &ldquo;how many clicked&rdquo; and becomes &ldquo;how many deposited who would not have anyway&rdquo;.
+    </div>
+  </div>
+
+  <div class="page-section" id="november">
+    <h2 class="big-title">&#128200; November 2026 &mdash; the month before</h2>
+    <div class="big-note">The same measures for the full month of November, so December can be read against something. Taken from the CRM's own dashboard on 15 December 2026.</div>
+
+    <div class="kpis" style="margin-bottom:22px">
+      <div class="kpi"><div class="kpi-val">10,502</div><div class="kpi-label">Delivered</div></div>
+      <div class="kpi"><div class="kpi-val">36%</div><div class="kpi-label">Email open rate</div></div>
+      <div class="kpi"><div class="kpi-val">128</div><div class="kpi-label">Depositors</div></div>
+      <div class="kpi"><div class="kpi-val">&euro;39,020</div><div class="kpi-label">Deposits attributed</div></div>
+    </div>
+
+    <div class="paused">
+      <strong>99.0% inbox placement, 36% open rate, zero spam complaints.</strong> The CRM benchmarks an iGaming open rate at 20&ndash;25%, so November ran clear of it. 4,530 of those emails were sent automatically by flows, with no one touching a button.<br><br>
+      <strong>Campaigns:</strong> 5 sends, 697 delivered, 22.8% open, 2.4% click.<br>
+      <strong>Best message:</strong> Win Back 2nd reminder at 37% opens. <strong>Best campaign:</strong> New Week, New Prize Pool at 31%.<br><br>
+      <strong>November against December:</strong> December ran 21 campaigns to November's 5, and lifted the depositor rate from 2.5% to 5.0%. Total attributed deposits are lower so far (&euro;31,215 against &euro;39,020) because December is only half a month &mdash; at the current rate it finishes ahead.
+    </div>
+
+    <div class="section-title">Delivery and service, November</div>
+    <div class="stat-grid" style="margin-bottom:24px">
+      <div class="stat"><div class="stat-v">10,502</div><div class="stat-l">Emails delivered</div><div class="stat-s">99.0% of emails sent <span class="chip good">Excellent</span></div></div>
+      <div class="stat"><div class="stat-v">36%</div><div class="stat-l">Email open rate</div><div class="stat-s">3,780 opens <span class="chip good">Above average</span></div></div>
+      <div class="stat"><div class="stat-v">4,530</div><div class="stat-l">Sent by flows</div><div class="stat-s">automatically <span class="chip info">13 flows sending</span></div></div>
+      <div class="stat"><div class="stat-v">0.0%</div><div class="stat-l">Spam reports</div><div class="stat-s">of delivered emails <span class="chip good">Healthy</span></div></div>
+      <div class="stat"><div class="stat-v">441</div><div class="stat-l">Live chat enquiries</div><div class="stat-s">2,333 messages in, 1,961 replies out</div></div>
+      <div class="stat"><div class="stat-v">59s</div><div class="stat-l">First chat response</div><div class="stat-s">average wait <span class="chip good">Under a minute</span></div></div>
+    </div>
+    <div class="section-title">Flow performance, November 2026</div>
+    <div class="table-scroll"><table class="segments-table">
+      <tr><th>Flow</th><th class="num">Players in segment</th><th class="num">Messages sent</th><th class="num">Opened</th><th class="num">Open rate</th><th class="num">Clicked</th></tr>
+      <tr><td>New Registrations - Onboarding</td><td class="num">5,601</td><td class="num">2,494</td><td class="num">515</td><td class="num">20.6%</td><td class="num">39</td></tr>
+      <tr><td>Registered, not deposited &ndash; Day 10</td><td class="num">5</td><td class="num">569</td><td class="num">78</td><td class="num">13.7%</td><td class="num">6</td></tr>
+      <tr><td>High risk (churn threat)</td><td class="num">911</td><td class="num">401</td><td class="num">129</td><td class="num" style="color:#86EFAC;font-weight:700">32.2%</td><td class="num">15</td></tr>
+      <tr><td>Declining</td><td class="num">70</td><td class="num">337</td><td class="num">102</td><td class="num" style="color:#86EFAC;font-weight:700">30.3%</td><td class="num">4</td></tr>
+      <tr><td>Registered, not deposited &ndash; Day 5</td><td class="num">6</td><td class="num">259</td><td class="num">42</td><td class="num">16.2%</td><td class="num">2</td></tr>
+      <tr><td>ZED Racing &ndash; New Racers</td><td class="num">160</td><td class="num">134</td><td class="num">42</td><td class="num" style="color:#86EFAC;font-weight:700">31.3%</td><td class="num">4</td></tr>
+      <tr><td>Inactive 1 (soft churn)</td><td class="num">29</td><td class="num">126</td><td class="num">28</td><td class="num">22.2%</td><td class="num">2</td></tr>
+      <tr><td>2nd Deposit made &ndash; Day After</td><td class="num">&ndash;</td><td class="num">51</td><td class="num">13</td><td class="num">&ndash;</td><td class="num">1</td></tr>
+      <tr><td>First Time Depositors, No 2nd Deposit</td><td class="num">672</td><td class="num">46</td><td class="num">17</td><td class="num">&ndash;</td><td class="num">0</td></tr>
+      <tr><td>1st Deposit made &ndash; Day After</td><td class="num">9</td><td class="num">43</td><td class="num">15</td><td class="num">&ndash;</td><td class="num">1</td></tr>
+      <tr><td>3rd Deposit made &ndash; Day After</td><td class="num">5</td><td class="num">29</td><td class="num">10</td><td class="num">&ndash;</td><td class="num">1</td></tr>
+      <tr><td>4th Deposit made &ndash; Day After</td><td class="num">5</td><td class="num">24</td><td class="num">10</td><td class="num">&ndash;</td><td class="num">5</td></tr>
+      <tr><td>Deposited, No Play</td><td class="num">190</td><td class="num">17</td><td class="num">5</td><td class="num">&ndash;</td><td class="num">1</td></tr>
+      <tr style="border-top:2px solid #23405C"><td style="color:#38BDF8">13 live flows</td><td class="num">&ndash;</td><td class="num">4,530</td><td class="num">&ndash;</td><td class="num">&ndash;</td><td class="num">81</td></tr>
+    </table></div>
+    <div class="big-note" style="margin-top:10px">Open rates are shown from 20 opens and click rates from 20 clicks, which is why the smaller deposit-ladder flows show a dash. Eight further flows are paused and sent nothing in November.</div>
   </div>
 
   <div class="page-section" id="journey">
     <h2 class="big-title">🗺️ Player Journey Map</h2>
-    <div class="big-note">The 9 active flows, grouped by what triggers them. Days are counted from registration (onboarding) or from the deposit that triggered the flow. Decision pills are the CRM's real checks, with how many players left or continued where the flow has data. Tap any card to open the email.</div>
+    <div class="big-note">The 13 active flows, grouped by what triggers them. The nine mapped below are the core journey; four more run alongside them and are listed in the segments table (registered-not-deposited day 5 and day 10, ZED Racing new racers, and soft churn). Days are counted from registration (onboarding) or from the deposit that triggered the flow. Decision pills are the CRM's real checks, with how many players left or continued where the flow has data. Tap any card to open the email.</div>
+    <div class="paused" style="border-left:3px solid #4ADE80;margin-bottom:28px"><strong>The figures on the cards below are November 2026 only</strong> (1&ndash;30 November), taken from the CRM's flow dashboard. Each card shows what that email delivered, its open rate, its clicks, and &mdash; where the CRM attributed any &mdash; the players who deposited within three days of receiving it and what they deposited. December flow figures are in the December section above.</div>
     
     <div class="branch ">
       <div class="branch-header">
@@ -143,7 +258,7 @@ a { color: inherit; }
             <div class="step-title-row"><span class="step-tag">Day 0</span><span class="step-title">Welcome Email</span></div>
             <div class="step-subject">Subject: Welcome to Clutch! Your Rewards are Unlocked 🔓</div>
             <div class="step-desc">Registration welcome: every player reward unlocked from day one (deposit bonuses, reloads, cashback), plus Racing and Sportsbook.</div>
-            <div class="step-stats">1,904 sent · 31.3% opened · 10.5% clicked</div>
+            <div class="step-stats">511 delivered &middot; 23% opened &middot; 18 clicks &middot; <b>7 depositors, &euro;1,189</b></div>
           </div>
         </a>
         <div class="connector"></div><div class="wait">⏱ Wait 1 hour</div><div class="connector"></div>
@@ -154,7 +269,7 @@ a { color: inherit; }
             <div class="step-title-row"><span class="step-tag">+1 hour</span><span class="step-title">1-Hour No-Deposit Reminder</span></div>
             <div class="step-subject">Subject: Still time to claim your beta perks</div>
             <div class="step-desc">Account still unfunded: card &amp; bank deposits via Onramper, Racing Open Beta, Run It Back Monday and Airdrop Season One.</div>
-            <div class="step-stats">1,875 sent · 30.3% opened · 3.7% clicked</div>
+            <div class="step-stats">513 delivered &middot; 23% opened &middot; 9 clicks &middot; <b>19 depositors, &euro;3,738</b></div>
           </div>
         </a>
         <div class="connector"></div><div class="wait">⏱ Wait 1 day</div><div class="connector"></div>
@@ -165,7 +280,7 @@ a { color: inherit; }
             <div class="step-title-row"><span class="step-tag">Day 1</span><span class="step-title">1-Day No-Deposit Reminder</span></div>
             <div class="step-subject">Subject: You’re in the driver’s seat at Clutch Casino 🔑</div>
             <div class="step-desc">Leads with “Not sure how to deposit?”: card &amp; bank deposits (Onramper), then early-access perks and live promos.</div>
-            <div class="step-stats">1,872 sent · 26.0% opened · 2.5% clicked</div>
+            <div class="step-stats">523 delivered &middot; 20% opened &middot; 9 clicks &middot; <b>5 depositors, &euro;2,367</b></div>
           </div>
         </a>
         <div class="connector"></div><div class="wait">⏱ Wait 2 days</div><div class="connector"></div>
@@ -176,7 +291,7 @@ a { color: inherit; }
             <div class="step-title-row"><span class="step-tag">Day 3</span><span class="step-title">3-Day No-Deposit Reminder</span></div>
             <div class="step-subject">Subject: Boost your odds at Clutch Sportsbook 🚀</div>
             <div class="step-desc">Sportsbook-led: 1,000+ events, combos boosted up to 40%, Daily Super Boosts, Horse Racing and Run It Back Monday.</div>
-            <div class="step-stats">2,041 sent · 19.4% opened · 1.6% clicked</div>
+            <div class="step-stats">538 delivered &middot; 19% opened &middot; 2 clicks &middot; <b>5 depositors, &euro;1,837</b></div>
           </div>
         </a>
         <div class="connector"></div><div class="wait">⏱ Wait 4 days</div><div class="connector"></div>
@@ -187,7 +302,7 @@ a { color: inherit; }
             <div class="step-title-row"><span class="step-tag">Day 7</span><span class="step-title">7-Day No-Deposit Reminder</span></div>
             <div class="step-subject">Subject: No crypto? No problem.</div>
             <div class="step-desc">Last onboarding touch: card &amp; bank deposits remove the crypto barrier, then Deposit Bonuses, Racing and Run It Back Monday.</div>
-            <div class="step-stats">1,240 sent · 12.6% opened · 1.0% clicked</div>
+            <div class="step-stats">410 delivered &middot; 19% opened &middot; 1 click &middot; <b>2 depositors, &euro;1,563</b></div>
           </div>
         </a>
         <div class="handoff">↳ End of the onboarding flow. A “Yes” at any check ends it; the player’s first deposit then triggers the deposit ladder below.</div>
@@ -214,7 +329,7 @@ a { color: inherit; }
             <div class="step-title-row"><span class="step-tag">Day 1</span><span class="step-title">Post-FTD Day 1 Engagement</span></div>
             <div class="step-subject">Subject: You’re In!</div>
             <div class="step-desc">What to play first: Clutch Originals, Elite Early Access, Beta Test &amp; Earn Crypto (up to $1,000) and Horse Racing.</div>
-            <div class="step-stats">150 sent · 39.3% opened · 8.0% clicked</div>
+            <div class="step-stats">43 delivered &middot; 35% opened &middot; 1 click &middot; <b>2 depositors, &euro;27</b></div>
           </div>
         </a>
             <div class="connector"></div><div class="wait">⏱ Wait 2 days</div><div class="connector"></div>
@@ -224,7 +339,7 @@ a { color: inherit; }
             <div class="step-title-row"><span class="step-tag">Day 3</span><span class="step-title">Post-FTD Day 3 Engagement</span></div>
             <div class="step-subject">Subject: Keep the Momentum Going</div>
             <div class="step-desc">Builds the habit: Run It Back Monday, Airdrop Season One and Horse Racing.</div>
-            <div class="step-stats">130 sent · 29.2% opened · 3.8% clicked</div>
+            <div class="step-stats">No sends in November</div>
           </div>
         </a>
           </div>
@@ -238,7 +353,7 @@ a { color: inherit; }
             <div class="step-title-row"><span class="step-tag">Deposit #2</span><span class="step-title">Post-2nd Deposit Milestone</span></div>
             <div class="step-subject">Subject: You’re Just Getting Started</div>
             <div class="step-desc">Ecosystem tour: Casino (Originals, live dealer), Sports, Horse Racing and Esports.</div>
-            <div class="step-stats">73 sent · 32.9% opened · 5.5% clicked</div>
+            <div class="step-stats">51 delivered &middot; 25% opened &middot; 1 click &middot; <b>5 depositors, &euro;1,773</b></div>
           </div>
         </a>
             <div class="connector"></div>
@@ -249,7 +364,7 @@ a { color: inherit; }
             <div class="step-title-row"><span class="step-tag">Deposit #3</span><span class="step-title">Post-3rd Deposit Milestone</span></div>
             <div class="step-subject">Subject: Stack Your Bets, Boost Your Wins</div>
             <div class="step-desc">Sportsbook push: combos boosted up to 40%, 1,000+ events, Horse Racing.</div>
-            <div class="step-stats">49 sent · 36.7% opened · 4.1% clicked</div>
+            <div class="step-stats">29 delivered &middot; 34% opened &middot; 1 click &middot; <b>3 depositors, &euro;3,287</b></div>
           </div>
         </a>
             <div class="connector"></div>
@@ -260,7 +375,7 @@ a { color: inherit; }
             <div class="step-title-row"><span class="step-tag">Deposit #4</span><span class="step-title">Post-4th Deposit &amp; Loyalty Milestone</span></div>
             <div class="step-subject">Subject: You’ve Made the Rank!</div>
             <div class="step-desc">Loyalty: Run It Back Monday, Ranked Rewards ladder, Clutch VIP Club (up to 25% cashback) and Horse Racing.</div>
-            <div class="step-stats">41 sent · 46.3% opened · 29.3% clicked</div>
+            <div class="step-stats">24 delivered &middot; 42% opened &middot; 5 clicks &middot; <b>5 depositors, &euro;1,216</b></div>
           </div>
         </a>
           </div>
@@ -285,7 +400,7 @@ a { color: inherit; }
             <div class="step-title-row"><span class="step-tag">Reload nudge</span><span class="step-title">No 2nd Deposit Nudge</span></div>
             <div class="step-subject">Subject: Ready for Round Two?</div>
             <div class="step-desc">For first-time depositors who have played but not reloaded: Deposit Bonuses, card &amp; bank deposits, Run It Back Monday, Racing.</div>
-            <div class="step-stats">108 sent · 38.0% opened · 0.9% clicked</div>
+            <div class="step-stats">46 delivered &middot; 37% opened &middot; 0 clicks &middot; <b>3 depositors, &euro;154</b></div>
           </div>
         </a>
       </div>
@@ -308,7 +423,7 @@ a { color: inherit; }
             <div class="step-title-row"><span class="step-tag">Day 1 · no bet</span><span class="step-title">Racing Open Beta (first-bet nudge)</span></div>
             <div class="step-subject">Subject: Racing Open Beta is Live: Play, Win Cash &amp; Earn Rewards!</div>
             <div class="step-desc">Sent to depositors who still haven&#x27;t placed a bet: the Clutch x Zed Racing Open Beta (cash prizes, Pack &amp; referral code drops, bug bounties).</div>
-            <div class="step-stats">Live since 12 Oct</div>
+            <div class="step-stats">17 delivered &middot; 29% opened &middot; 1 click</div>
           </div>
         </a>
       </div>
@@ -329,7 +444,7 @@ a { color: inherit; }
             <div class="step-title-row"><span class="step-tag">On entry</span><span class="step-title">Declining Check-In</span></div>
             <div class="step-subject">Subject: Here’s what you’ve missed on Clutch 👀</div>
             <div class="step-desc">Soft, no-offer catch-up for depositors who have stopped logging in: Run It Back Monday, Combo Boost up to 40%, Horse Racing, card &amp; bank deposits.</div>
-            <div class="step-stats">Live since 12 Oct</div>
+            <div class="step-stats">338 delivered &middot; 30% opened &middot; 4 clicks &middot; <b>4 depositors, &euro;1,605</b></div>
           </div>
         </a>
         <div class="connector"></div><div class="wait">⏱ Wait 7 days</div><div class="connector"></div>
@@ -353,7 +468,7 @@ a { color: inherit; }
             <div class="step-title-row"><span class="step-tag">On entry</span><span class="step-title">Churn-Risk Win-Back 1</span></div>
             <div class="step-subject">Subject: It’s been a while — Pack &amp; Referral Code Drops Await</div>
             <div class="step-desc">Racing Open Beta hero (cash prizes, Pack &amp; referral code drops, bug bounties), then Airdrop Season One, Deposit Bonuses and card &amp; bank deposits.</div>
-            <div class="step-stats">131 sent · 24.4% opened · 3.8% clicked (to date, before the flow was rebuilt on 12 Oct)</div>
+            <div class="step-stats">215 delivered &middot; 28% opened &middot; 10 clicks &middot; <b>4 depositors, &euro;308</b></div>
           </div>
         </a>
         <div class="connector"></div><div class="wait">⏱ Wait 7 days</div><div class="connector"></div>
@@ -364,7 +479,7 @@ a { color: inherit; }
             <div class="step-title-row"><span class="step-tag">Day 7 · no bet</span><span class="step-title">Win-Back 2</span></div>
             <div class="step-subject">Subject: We saved your spot at Clutch 🏁</div>
             <div class="step-desc">Second churn touch, 7 days after Win-Back 1 if there&#x27;s still no bet: Run It Back Monday, Combo Boost up to 40%, Horse Racing, Airdrop Season One.</div>
-            <div class="step-stats">Live since 12 Oct</div>
+            <div class="step-stats">184 delivered &middot; 37% opened &middot; 5 clicks &middot; <b>2 depositors, &euro;1,975</b></div>
           </div>
         </a>
         <div class="handoff">↳ Two touches a week apart. Win-Back 2 only goes to players who still haven’t placed a bet.</div>
@@ -533,6 +648,34 @@ a { color: inherit; }
             <div class="template-desc">Sent 13 Nov. Stake refunded as a $5 free bet on the first UFC 334 bet, Gane v Hokit headlining at Madison Square Garden. Subject: Your $5 Risk Free Bet for UFC 334</div></a></li>
           <li class="template-item"><a class="template-link" href="weekly-lossback-9-15-nov.html">Weekly Lossback (9 to 15 Nov)<span class="badge off">Ad hoc campaign</span>
             <div class="template-desc">Sent 16 Nov. The Monday free-bet lossback, with the Premier League return and NFL Week 11 in “What's on”. Subject: Your weekly lossback has landed</div></a></li>
+          <li class="template-item"><a class="template-link" href="pgl-major-stage-3-5-risk-free-bet.html">PGL Major Stage 3: $5 Risk Free Bet<span class="badge off">Ad hoc campaign</span>
+            <div class="template-desc">Sent 1 Dec, active esports users. $5 back as a free bet if the Counter-Strike bet loses. Subject: Your $5 Risk Free Bet for PGL Major Stage 3 is live!</div></a></li>
+          <li class="template-item"><a class="template-link" href="pgl-major-stage-3-5-risk-free-bet-reactivation.html">PGL Major Stage 3: $5 Risk Free Bet (reactivation)<span class="badge off">Ad hoc campaign</span>
+            <div class="template-desc">Sent 1 Dec, dormant esports users. Same offer with a welcome-back opening. Subject: We've missed you - here's a $5 Risk Free Bet for the PGL Major!</div></a></li>
+          <li class="template-item"><a class="template-link" href="newcastle-v-man-utd-25-combo-boost.html">Newcastle v Man Utd: 25% Combo Boost<span class="badge off">Ad hoc campaign</span>
+            <div class="template-desc">Sent 1 Dec. 25% added to the total odds of a combo on the game. Subject: Your 25% Combo Boost for Newcastle v Man Utd is live!</div></a></li>
+          <li class="template-item"><a class="template-link" href="nfl-week-13-5-risk-free-bet.html">NFL Week 13: $5 Risk Free Bet<span class="badge off">Ad hoc campaign</span>
+            <div class="template-desc">Sent 2 Dec, targeted NFL campaign. $5 back as a free bet if the bet loses, Chiefs at Rams on Thursday night. Subject: Your $5 Risk Free Bet for NFL Week 13 is live!</div></a></li>
+          <li class="template-item"><a class="template-link" href="pgl-major-stage-3-25-combo-boost.html">PGL Major Stage 3: 25% Combo Boost<span class="badge off">Ad hoc campaign</span>
+            <div class="template-desc">Sent 3 Dec. 25% added to the total odds of a Counter-Strike combo from Stage 3. Subject: Your 25% Combo Boost for PGL Major Stage 3 is live!</div></a></li>
+          <li class="template-item"><a class="template-link" href="nba-cup-5-risk-free-bet.html">NBA Cup: $5 Risk Free Bet<span class="badge off">Ad hoc campaign</span>
+            <div class="template-desc">Sent 3 Dec. $5 back as a free bet if the NBA bet loses, NBA Cup quarterfinals. Subject: Your $5 Risk Free NBA Bet is ready!</div></a></li>
+          <li class="template-item"><a class="template-link" href="chelsea-v-liverpool-5-risk-free-bet.html">Chelsea v Liverpool: $5 Risk Free Bet<span class="badge off">Ad hoc campaign</span>
+            <div class="template-desc">Sent 5 Dec. $5 back as a free bet if the bet on Chelsea v Liverpool loses, Saturday lunchtime. Subject: Your $5 Risk Free Bet for Chelsea v Liverpool is ready!</div></a></li>
+          <li class="template-item"><a class="template-link" href="ufc-fight-night-riyadh-5-risk-free-bet.html">UFC Fight Night Riyadh: $5 Risk Free Bet<span class="badge off">Ad hoc campaign</span>
+            <div class="template-desc">Sent 5 Dec. $5 back as a free bet if the bet on any fight on the card loses, Adesanya v Magomedov. Subject: Your $5 Risk Free Bet for UFC Fight Night is ready!</div></a></li>
+          <li class="template-item"><a class="template-link" href="weekly-lossback-30-nov-6-dec.html">Weekly lossback: 30 Nov &ndash; 6 Dec<span class="badge off">Ad hoc campaign</span>
+            <div class="template-desc">Sent 8 Dec. Weekly lossback free bet with the per-player amount. PGL Major playoffs, Champions League, NBA Cup final and NFL Week 14. Subject: Your weekly lossback has landed 🎁</div></a></li>
+          <li class="template-item"><a class="template-link" href="ucl-md6-25-combo-boost.html">Champions League: 25% Combo Boost<span class="badge off">Ad hoc campaign</span>
+            <div class="template-desc">Sent 8 Dec. 25% boost on winnings for a Champions League combo, matchday 6 (Barcelona v Man City, Arsenal v Real Madrid). Subject: 25% Combo Boost on the Champions League 🚀</div></a></li>
+          <li class="template-item"><a class="template-link" href="dreamleague-s30-playoffs-25-combo-boost.html">DreamLeague S30 Playoffs: 25% Combo Boost<span class="badge off">Ad hoc campaign</span>
+            <div class="template-desc">Sent 9 Dec. 25% boost on winnings for a DreamLeague playoff combo, Grand Final Sun 13 Dec. Subject: 25% Combo Boost on the DreamLeague Playoffs 🚀</div></a></li>
+          <li class="template-item"><a class="template-link" href="pgl-major-playoffs-5-risk-free-bet.html">PGL Major Playoffs: $5 Risk Free Bet<span class="badge off">Ad hoc campaign</span>
+            <div class="template-desc">Sent 9 Dec. $5 Risk Free Bet on any PGL Major playoff match, Thu 10 &ndash; Sun 13 Dec. Subject: A $5 Risk Free Bet for the PGL Major Playoffs 🎯</div></a></li>
+          <li class="template-item"><a class="template-link" href="dreamleague-10-risk-free-bet.html">DreamLeague: $10 Risk Free Bet<span class="badge off">Ad hoc campaign</span>
+            <div class="template-desc">Sent 3 Dec, active Dota 2 bettors. $10 back as a free bet if the DreamLeague bet loses. Subject: Your $10 Risk Free Bet for DreamLeague is live!</div></a></li>
+          <li class="template-item"><a class="template-link" href="dreamleague-10-risk-free-bet-reactivation.html">DreamLeague: $10 Risk Free Bet (reactivation)<span class="badge off">Ad hoc campaign</span>
+            <div class="template-desc">Sent 3 Dec, dormant Dota 2 bettors. Same offer, welcome-back opening and its own banner. Subject: We've missed you - here's a $10 Risk Free Bet for DreamLeague!</div></a></li>
         </ul>
         <div class="section-title">📣 Standalone announcement</div>
         <ul class="template-list">
@@ -542,50 +685,146 @@ a { color: inherit; }
   </div>
 
   <div class="page-section" id="segments">
-    <h2 class="big-title">🧩 CRM Segments → Templates</h2>
-    <div class="big-note">All 27 segments in the CRM with their real conditions and member counts as of 12 Oct 2026. The first table holds the 9 segments that drive an active flow.</div>
-    <div class="section-title">Segments with an active flow</div>
+    <h2 class="big-title">&#129513; CRM Segments</h2>
+    <div class="big-note">All 34 segments in the CRM with their conditions and member counts as read on 15 December 2026. Counts move daily: most of these refresh on a schedule, so treat them as a snapshot rather than a fixed audience size. Five were added on 15 December for the deposit-recency and VIP work and have not been sent to yet.</div>
     <div class="table-scroll"><table class="segments-table">
-            <tr><th>Segment</th><th>Condition</th><th class="num">Members</th><th class="num">Added 30d</th><th>Flow → Email</th></tr>
-            <tr><td>New Registrations - Onboarding</td><td>Signed up, registered on or after 29 Jun 2026</td><td class="num">3,130</td><td class="num">2,102</td><td>Onboarding flow → emails 1–5</td></tr>
-            <tr><td>1st Deposit made - Day After</td><td>Exactly 1 deposit, and a deposit in the last 24 hours</td><td class="num">17</td><td class="num">818</td><td>Emails 6 and 7</td></tr>
-            <tr><td>2nd Deposit made - Day After</td><td>Exactly 2 deposits, and a deposit in the last 24 hours</td><td class="num">7</td><td class="num">165</td><td>Email 9</td></tr>
-            <tr><td>3rd Deposit made - Day After</td><td>Exactly 3 deposits, and a deposit in the last 24 hours</td><td class="num">4</td><td class="num">122</td><td>Email 10</td></tr>
-            <tr><td>4th Deposit made - Day After</td><td>Exactly 4 deposits, and a deposit in the last 24 hours</td><td class="num">3</td><td class="num">124</td><td>Email 11</td></tr>
-            <tr><td>First Time Depositors, Played, No 2nd Deposit</td><td>Exactly 1 deposit, at least 1 bet ever, 5+ days since registration</td><td class="num">553</td><td class="num">150</td><td>Email 8</td></tr>
-            <tr><td>High risk (churn threat)</td><td>2+ deposits, no bet in the last 14 days</td><td class="num">653</td><td class="num">697</td><td>Emails 12 and 16</td></tr>
-            <tr><td>Declining</td><td>3+ logins in the last 30 days, no login in the last week, 1+ deposit</td><td class="num">96</td><td class="num">516</td><td>Email 15</td></tr>
-            <tr><td>Deposited, No Play</td><td>1+ deposit, never placed a bet</td><td class="num">135</td><td class="num">232</td><td>Email 14</td></tr>
-          </table></div>
-    <div class="section-title">Other segments (no active flow)</div>
-    <div class="table-scroll"><table class="segments-table">
-            <tr><th>Segment</th><th>Condition</th><th class="num">Members</th><th class="num">Added 30d</th></tr>
-            <tr><td>Low risk (loyal)</td><td>3+ logins in the last 30 days, 5+ deposits, a bet in the last 14 days</td><td class="num">182</td><td class="num">152</td></tr>
-            <tr><td>Reactivated (churned, then returned in last 7 days)</td><td>No bet in the last 60 days and a bet in the last 7 days</td><td class="num">–</td><td class="num">–</td></tr>
-            <tr><td>Inactive 1 (soft churn) – 1 deposit, 14–30 days</td><td>No login in the last 14 days, a login in the last 30 days, 2+ logins in total, exactly 1 deposit · <em>flow live (email 18)</em></td><td class="num">74</td><td class="num">329</td></tr>
-            <tr><td>No 3rd Deposit</td><td>Exactly 2 deposits</td><td class="num">256</td><td class="num">167</td></tr>
-            <tr><td>Active bettors/players</td><td>1+ deposit, logged in and placed a bet in the last 7 days</td><td class="num">321</td><td class="num">499</td></tr>
-            <tr><td>Inactive 2 (churn) (no session 30 days)</td><td>No login in the last 30 days</td><td class="num">5,535</td><td class="num">1,151</td></tr>
-            <tr><td>Dormant (60 days inactivity)</td><td>No login in the last 60 days</td><td class="num">5,181</td><td class="num">1,303</td></tr>
-            <tr><td>ZED Racing – New Racers</td><td>At least 1 bet ever with vendor_name zed-casino · <em>flow live (emails 19–21)</em></td><td class="num">146</td><td class="num">158</td></tr><tr><td>Registered, not deposited (RND) - Day 10</td><td>0 deposits, exactly 10 days since registration · <em>flow live (email 17)</em></td><td class="num">128</td><td class="num">2,502</td></tr>
-            <tr><td>New Sign Ups</td><td>Signed up (ever)</td><td class="num">7,530</td><td class="num">2,099</td></tr>
-            <tr><td>New Verified Players</td><td>Email verified between 29 Oct 2025 and 26 Oct 2026</td><td class="num">4,379</td><td class="num">1,445</td></tr>
-            <tr><td>Registered Players</td><td>Signed up in the last 24 hours</td><td class="num">139</td><td class="num">2,098</td></tr>
-            <tr><td>Logged In Once, No Deposit</td><td>Logged in last week, no bet in the last 7 days</td><td class="num">1,050</td><td class="num">2,573</td></tr>
-            <tr><td>Weekly Logins (5+)</td><td>5+ logins last week</td><td class="num">214</td><td class="num">767</td></tr>
-            <tr><td>Active Players (100+ Bets)</td><td>100+ bets last week</td><td class="num">137</td><td class="num">284</td></tr>
-            <tr><td>FTD_1x</td><td>A deposit and a bet in the last 30 days</td><td class="num">433</td><td class="num">329</td></tr>
-            <tr><td>Deposited 3+ Times</td><td>3+ deposits (ever)</td><td class="num">776</td><td class="num">123</td></tr>
-            <tr><td>Deposited but did not bet (30-days)</td><td>A deposit in the last 30 days, no bet in the last 30 days</td><td class="num">53</td><td class="num">257</td></tr>
-            <tr><td>adas</td><td>Affiliate ID kg0JLRQd</td><td class="num">922</td><td class="num">6</td></tr>
-          </table></div>
+      <tr><th>Segment</th><th>Condition</th><th class="num">Members</th><th class="num">Added 30d</th><th>Used by</th></tr>
+      <tr><td>VIP - Core</td><td>5+ deposits lifetime, deposit sum at or above the core threshold</td><td class="num">352</td><td class="num">693</td><td>new 15 Dec</td></tr><tr><td>VIP - High value</td><td>Lifetime deposit sum at or above the high-value threshold</td><td class="num">341</td><td class="num">341</td><td>new 15 Dec</td></tr><tr><td>Lapsed 61-90d (deposited)</td><td>1+ deposit, 61-90 days since last deposit</td><td class="num">289</td><td class="num">601</td><td>new 15 Dec</td></tr><tr><td>Lapsed 31-60d (deposited)</td><td>1+ deposit, 31-60 days since last deposit</td><td class="num">312</td><td class="num">377</td><td>new 15 Dec</td></tr><tr><td>Lapsed 15-30d (deposited)</td><td>1+ deposit, 15-30 days since last deposit</td><td class="num">65</td><td class="num">65</td><td>new 15 Dec</td></tr><tr><td>New Registrations - Onboarding</td><td>Signed up, registered on or after 29 Jun 2026</td><td class="num">5,601</td><td class="num">675</td><td>Onboarding flow, emails 1-5</td></tr><tr><td>Registered, not deposited (RND) - Day 5</td><td>0 deposits, exactly 5 days since registration</td><td class="num">6</td><td class="num">604</td><td>RND Day 5 flow</td></tr><tr><td>Registered, not deposited (RND) - Day 10</td><td>0 deposits, exactly 10 days since registration</td><td class="num">5</td><td class="num">612</td><td>RND Day 10 flow</td></tr><tr><td>ZED Racing - New Racers</td><td>At least 1 bet ever with vendor_name zed-casino</td><td class="num">160</td><td class="num">6</td><td>ZED Racing flow, emails 19-21</td></tr><tr><td>Inactive 1 (soft churn) - 1 deposit, 14-30 days</td><td>No login in the last 14 days, a login in the last 30, 2+ logins, exactly 1 deposit</td><td class="num">29</td><td class="num">88</td><td>Soft churn flow</td></tr><tr><td>Declining</td><td>3+ logins in the last 30 days, no login in the last week, 1+ deposit</td><td class="num">70</td><td class="num">319</td><td>Declining flow</td></tr><tr><td>Deposited, No Play</td><td>1+ deposit, never placed a bet</td><td class="num">190</td><td class="num">12</td><td>First bet flow</td></tr><tr><td>High risk (churn threat)</td><td>2+ deposits, no bet in the last 14 days</td><td class="num">911</td><td class="num">177</td><td>Churn risk flow</td></tr><tr><td>1st Deposit made - Day After</td><td>Exactly 1 deposit, and a deposit in the last 24 hours</td><td class="num">9</td><td class="num">76</td><td>Deposit ladder</td></tr><tr><td>2nd Deposit made - Day After</td><td>Exactly 2 deposits, and a deposit in the last 24 hours</td><td class="num">&ndash;</td><td class="num">40</td><td>Deposit ladder</td></tr><tr><td>3rd Deposit made - Day After</td><td>Exactly 3 deposits, and a deposit in the last 24 hours</td><td class="num">5</td><td class="num">39</td><td>Deposit ladder</td></tr><tr><td>4th Deposit made - Day After</td><td>Exactly 4 deposits, and a deposit in the last 24 hours</td><td class="num">5</td><td class="num">36</td><td>Deposit ladder</td></tr><tr><td>First Time Depositors, Played, No 2nd Deposit</td><td>Exactly 1 deposit, at least 1 bet ever, 5+ days since registration</td><td class="num">672</td><td class="num">52</td><td>Reload nudge</td></tr><tr><td>Inactive 2 (churn) (no session 30 days)</td><td>No login in the last 30 days</td><td class="num">9,247</td><td class="num">1,732</td><td>&ndash;</td></tr><tr><td>Dormant (60 days inactivity)</td><td>No login in the last 60 days</td><td class="num">7,826</td><td class="num">1,929</td><td>&ndash;</td></tr><tr><td>Low risk (loyal)</td><td>3+ logins in the last 30 days, 5+ deposits, a bet in the last 14 days</td><td class="num">164</td><td class="num">96</td><td>&ndash;</td></tr><tr><td>Reactivated (churned, then returned in last 7 days)</td><td>No bet in the last 60 days and a bet in the last 7 days</td><td class="num">&ndash;</td><td class="num">&ndash;</td><td>&ndash;</td></tr><tr><td>No 3rd Deposit</td><td>Exactly 2 deposits</td><td class="num">297</td><td class="num">40</td><td>&ndash;</td></tr><tr><td>Active bettors/players</td><td>1+ deposit, logged in and placed a bet in the last 7 days</td><td class="num">215</td><td class="num">288</td><td>&ndash;</td></tr><tr><td>New Sign Ups</td><td>Signed up (ever)</td><td class="num">9,986</td><td class="num">658</td><td>flow paused</td></tr><tr><td>New Verified Players</td><td>Email verified in the stated window</td><td class="num">4,995</td><td class="num">&ndash;</td><td>flow paused</td></tr><tr><td>Deposited 3+ Times</td><td>3+ deposits (ever)</td><td class="num">917</td><td class="num">46</td><td>flow paused</td></tr><tr><td>Deposited but did not bet (30-days)</td><td>A deposit in the last 30 days, no bet in the last 30 days</td><td class="num">9</td><td class="num">34</td><td>flow paused</td></tr><tr><td>Weekly Logins (5+)</td><td>5+ logins last week</td><td class="num">124</td><td class="num">450</td><td>flow paused</td></tr><tr><td>Active Players (100+ Bets)</td><td>100+ bets last week</td><td class="num">80</td><td class="num">166</td><td>flow paused</td></tr><tr><td>Logged In Once, No Deposit</td><td>Logged in last week, no bet in the last 7 days</td><td class="num">330</td><td class="num">1,110</td><td>flow paused</td></tr><tr><td>FTD_1x</td><td>A deposit and a bet in the last 30 days</td><td class="num">264</td><td class="num">140</td><td>flow paused</td></tr><tr><td>Registered Players</td><td>Signed up in the last 24 hours</td><td class="num">116</td><td class="num">666</td><td>&ndash;</td></tr><tr><td>adas</td><td>Affiliate ID kg0JLRQd</td><td class="num">923</td><td class="num">&ndash;</td><td>&ndash;</td></tr>
+    </table></div>
+  </div>
+
+  <div class="page-section" id="tracking">
+    <h2 class="big-title">&#128270; Tracking &amp; attribution</h2>
+    <div class="big-note">How a click on a Clutch email is tied back to the campaign that produced it, and what the CRM counts as a deposit caused by that campaign.</div>
+
+    <div class="section-title">UTM tagging</div>
+    <div class="paused">
+      Every link to <strong>clutch.app</strong> in a CRM email now carries UTM parameters, so campaign traffic separates cleanly from organic and affiliate traffic in analytics:<br><br>
+      <span class="pill">utm_source=rapidpace</span><span class="pill">utm_medium=email</span><span class="pill">utm_campaign=&lt;campaign slug&gt;</span><span class="pill">utm_content=&lt;position in the email&gt;</span><br><br>
+      <strong>utm_campaign</strong> is the campaign's own slug, so each send is separable. <strong>utm_content</strong> says where in the email the link sat &mdash; hero banner, body copy, main button, footer &mdash; so the same campaign's links do not collapse into one number.<br><br>
+      Short links (links.clutch.app), Telegram and social links are deliberately left untagged: they redirect or leave the domain, and tagging them produces double counting.<br><br>
+      <strong>Coverage.</strong> Before 15 December only 6 of 42 templates carried UTMs. The 13 templates used by active flows have now been tagged and are being pasted into the CRM one at a time; one-off campaign templates are tagged as they are built.
+    </div>
+
+    <div class="section-title">Deposit attribution window</div>
+    <div class="paused">
+      The CRM is set to a <strong>3-day deposit attribution window</strong>. A deposit counts towards a campaign if the player deposits within three days of interacting with that campaign's email.<br><br>
+      Three days is a reasonable default for sportsbook and esports offers, where the matches being promoted are usually played within 48 hours. It will understate the slower journeys &mdash; lapsed-player win-backs and VIP messages, where a player may read on a Tuesday and deposit the following weekend. Worth revisiting once the win-back series has run and there is data on how long those players actually take.
+    </div>
+
+    <div class="section-title">Holdout testing</div>
+    <div class="paused">
+      The 31&ndash;60 day win-back series carries a <strong>10% holdout</strong>: 274 players receive the emails and 30 matched players receive nothing. The split is stratified by lifetime deposits rather than random, so the two groups have comparable value ($746 against $600 average lifetime deposits) and the comparison is not swamped by one large player landing on one side.<br><br>
+      Without a holdout, a win-back campaign takes credit for every player who would have come back anyway. This is the first Clutch campaign with a control group, so from this send onwards there is a measurable answer rather than an assumed one.
+    </div>
   </div>
 
   <div class="footer">
-    Flows, segments and email stats checked in the RapidPace CRM on 12 Oct 2026.<br>
+    Flows, segments and campaign results read from the RapidPace CRM on 15 December 2026. Campaign figures are December 2026 month to date (1&ndash;14 December).<br>
     © 2026 Clutch.app • All rights reserved.
   </div>
 
 </div>
+
+<script>
+(function(){
+  var SLUG = {};
+  function nameFor(wrap){
+    // walk backwards for the nearest section-title or big-title
+    var n = wrap.previousElementSibling, guard = 0;
+    while(n && guard++ < 12){
+      if(n.classList && (n.classList.contains('section-title') || n.classList.contains('big-title'))) return n.textContent.trim();
+      n = n.previousElementSibling;
+    }
+    var sec = wrap.closest('.page-section');
+    var h = sec && sec.querySelector('h2');
+    return h ? h.textContent.trim() : 'table';
+  }
+  function slug(t){
+    var core = t.split(/[\u2014\u2013]/)[0].toLowerCase()
+      .replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').replace(/^crm-/,'').slice(0,48);
+    var base = 'clutch-crm-' + core;
+    SLUG[base] = (SLUG[base]||0) + 1;
+    return SLUG[base] > 1 ? base + '-' + SLUG[base] : base;
+  }
+  function cellText(c){
+    var sub = c.querySelector('div');
+    if(sub){
+      var subTxt = sub.innerText.replace(/\s+/g,' ').trim();
+      var whole = c.innerText.replace(/\s+/g,' ').trim();
+      var main = whole.slice(0, whole.length - subTxt.length).trim();
+      return subTxt ? main + ' \u2014 ' + subTxt : whole;
+    }
+    return c.innerText.replace(/\s+/g,' ').trim();
+  }
+  function toCSV(table){
+    var out = [];
+    [].forEach.call(table.rows, function(r){
+      if(r.offsetParent === null && r.style.display === 'none') return;
+      var cells = [].map.call(r.cells, function(c){
+        var v = cellText(c);
+        return /[",\n]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v;
+      });
+      if(cells.join('').trim()) out.push(cells.join(','));
+    });
+    return out.join('\r\n');
+  }
+  function download(name, text){
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + text], {type:'text/csv;charset=utf-8'}));
+    a.download = name + '.csv';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  }
+  // flow emails, built from the journey cards
+  var journey = document.getElementById('journey');
+  if(journey){
+    var cards = journey.querySelectorAll('.step-card');
+    if(cards.length){
+      var jb = document.createElement('button');
+      jb.className='btn-exp'; jb.type='button'; jb.textContent='Export flow emails CSV';
+      jb.style.marginBottom='18px';
+      jb.addEventListener('click', function(){
+        var lines=['Branch,Email,Subject,November stats'];
+        [].forEach.call(cards, function(c){
+          var branch=(function(){var b=c.closest('.branch');var t=b&&b.querySelector('.branch-title');return t?t.textContent.trim():'';})();
+          var g=function(sel){var e=c.querySelector(sel);return e?e.innerText.replace(/\s+/g,' ').trim():'';};
+          var row=[branch,g('.step-title'),g('.step-subject'),g('.step-stats')].map(function(v){
+            return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; });
+          lines.push(row.join(','));
+        });
+        download('clutch-crm-flow-emails-november', lines.join('\r\n'));
+        jb.textContent='Downloaded'; setTimeout(function(){jb.textContent='Export flow emails CSV';},1800);
+      });
+      var note = journey.querySelector('.paused');
+      if(note && note.parentNode) note.parentNode.insertBefore(jb, note.nextSibling);
+    }
+  }
+
+  [].forEach.call(document.querySelectorAll('.table-scroll'), function(wrap){
+    var table = wrap.querySelector('table');
+    if(!table) return;
+    var title = nameFor(wrap);
+    var file = slug(title);
+    var rows = [].filter.call(table.rows, function(r){ return [].some.call(r.cells, function(c){ return cellText(c); }); }).length;
+    var head = document.createElement('div');
+    head.className = 'tbl-head';
+    var label = document.createElement('span');
+    label.className = 'tbl-name';
+    label.textContent = (rows - 1) + ' rows';
+    var btn = document.createElement('button');
+    btn.className = 'btn-exp';
+    btn.type = 'button';
+    btn.textContent = 'Export CSV';
+    btn.addEventListener('click', function(){
+      download(file, toCSV(table));
+      btn.textContent = 'Downloaded';
+      setTimeout(function(){ btn.textContent = 'Export CSV'; }, 1800);
+    });
+    head.appendChild(label); head.appendChild(btn);
+    wrap.parentNode.insertBefore(head, wrap);
+  });
+})();
+</script>
 </body>
 </html>
